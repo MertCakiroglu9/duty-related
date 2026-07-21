@@ -1,4 +1,4 @@
-# 📋 Todo AI - Görev Yönetim Sistemi
+# 📋 Duty Related - Görev Yönetim Sistemi
 
 Bu proje Flask ile geliştirilmiş, yerel ağda çalışabilen kişisel görev yönetim uygulamasıdır.
 
