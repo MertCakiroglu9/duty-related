@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+
+Görevler
+
+{% endblock %}
+
+
+
+
+{% block content %}
+
+
+
+<div class="kart">
+
+
+<h1>
+
+Hoş geldin {{ current_user.username }}
+
+</h1>
+
+
+
+<h2>
+Yeni Görev
+</h2>
+
+
+<form action="/ekle" method="POST">
+
+
+<input
+
+name="gorev"
+
+placeholder="Görev"
+
+required>
+
+
+
+<select name="kategori">
+
+<option>İş</option>
+
+<option>Okul</option>
+
+<option>Kişisel</option>
+
+<option>Diğer</option>
+
+</select>
+
+
+
+<select name="oncelik">
+
+
+<option>Düşük</option>
+
+<option selected>
+Orta
+</option>
+
+
+<option>
+Yüksek
+</option>
+
+
+</select>
+
+
+
+<input
+
+type="date"
+
+name="tarih">
+
+
+
+<button>
+
+Ekle
+
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="kart">
+
+
+<h2>
+Görevler
+</h2>
+
+
+
+{% for gorev in gorevler %}
+
+
+
+<div class="gorev">
+
+
+<div>
+
+
+<h3
+
+{% if gorev.tamamlandi %}
+
+class="tamamlandi"
+
+{% endif %}
+
+>
+
+{{ gorev.ad }}
+
+</h3>
+
+
+
+<p>
+
+{{ gorev.kategori }}
+
+-
+
+{{ gorev.oncelik }}
+
+</p>
+
+
+
+{% if gorev.tarih %}
+
+<p>
+📅 {{ gorev.tarih }}
+</p>
+
+{% endif %}
+
+
+
+</div>
+
+
+
+
+<div>
+
+
+<a href="/tamamla/{{ gorev.id }}">
+
+<button class="yesil">
+
+✓
+
+</button>
+
+</a>
+
+
+
+<a href="/sil/{{ gorev.id }}">
+
+<button class="kirmizi">
+
+X
+
+</button>
+
+</a>
+
+
+
+</div>
+
+
+</div>
+
+
+
+{% else %}
+
+
+<p>
+Henüz görev yok.
+</p>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+{% endblock %}

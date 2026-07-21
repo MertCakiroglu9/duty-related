@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+
+Kayıt Ol
+
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<div class="kart">
+
+
+<h1>
+Kayıt Ol
+</h1>
+
+
+
+<form method="POST">
+
+
+<input
+name="username"
+placeholder="Kullanıcı adı"
+required>
+
+
+
+<input
+type="password"
+name="password"
+placeholder="Şifre"
+required>
+
+
+
+<button>
+
+Kayıt Ol
+
+</button>
+
+
+</form>
+
+
+
+<p>
+
+Hesabın var mı?
+
+<a href="/login">
+Giriş yap
+</a>
+
+</p>
+
+
+</div>
+
+
+{% endblock %}
